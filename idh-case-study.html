@@ -1,0 +1,144 @@
+<title>Case Study — ICCRL Monitoring Dashboard · Samarth Rana</title>
+<style>
+  :root {
+    --green:     #1A6B3C;
+    --green-lt:  #EBF5EE;
+    --green-mid: #2E8B57;
+    --ink:       #111827;
+    --ink-2:     #374151;
+    --ink-3:     #6B7280;
+    --rule:      #E5E7EB;
+    --ground:    #F9FAFB;
+    --white:     #FFFFFF;
+    --amber:     #B45309;
+    --amber-lt:  #FFFBEB;
+    --font:      'Segoe UI', system-ui, -apple-system, sans-serif;
+    --mono:      'Courier New', Courier, monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--ground); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+  .page { max-width: 740px; margin: 0 auto; padding: 2.5rem 2rem 3rem; }
+
+  /* ── TOP BAR ── */
+  .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem; flex-wrap: wrap; gap: 0.75rem; }
+  .client-badge { display: flex; align-items: center; gap: 0.6rem; }
+  .idh-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+  .client-name { font-size: 0.78rem; font-weight: 700; color: var(--green); text-transform: uppercase; letter-spacing: 0.1em; }
+  .status-pill { font-size: 0.72rem; padding: 0.2rem 0.65rem; background: var(--green-lt); color: var(--green); border-radius: 100px; font-weight: 600; display: flex; align-items: center; gap: 0.35rem; }
+  .status-pill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+
+  /* ── TITLE ── */
+  .title-block { margin-bottom: 1.75rem; }
+  .cs-title { font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 800; color: var(--ink); line-height: 1.2; margin-bottom: 0.4rem; }
+  .cs-sub { font-size: 0.9rem; color: var(--ink-3); }
+
+  /* ── STATS ROW ── */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; margin-bottom: 1.75rem; }
+  .stat { background: var(--white); border: 1px solid var(--rule); border-radius: 8px; padding: 0.9rem 1rem; text-align: center; }
+  .stat-n { font-size: 1.4rem; font-weight: 800; color: var(--green); line-height: 1; margin-bottom: 0.25rem; }
+  .stat-l { font-size: 0.7rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* ── TWO COL ── */
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .col-card { background: var(--white); border: 1px solid var(--rule); border-radius: 8px; padding: 1.1rem 1.2rem; }
+  .col-label { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--green); margin-bottom: 0.6rem; }
+  .prob-text { font-size: 0.86rem; color: var(--ink-2); line-height: 1.65; }
+
+  /* ── BUILT LIST ── */
+  .built-list { display: flex; flex-direction: column; gap: 0.45rem; }
+  .bi { display: flex; align-items: flex-start; gap: 0.55rem; font-size: 0.84rem; }
+  .bi-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--green); flex-shrink: 0; margin-top: 0.55em; }
+  .bi-text { color: var(--ink-2); line-height: 1.5; }
+  .bi-text b { color: var(--ink); }
+
+  /* ── DECISION HIGHLIGHT ── */
+  .decision-block { background: var(--amber-lt); border: 1px solid #FDE68A; border-left: 3px solid var(--amber); border-radius: 0 8px 8px 0; padding: 1rem 1.2rem; margin-bottom: 1rem; }
+  .dec-label { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--amber); margin-bottom: 0.45rem; }
+  .dec-text { font-size: 0.86rem; color: var(--ink-2); line-height: 1.7; }
+  .dec-text b { color: var(--ink); }
+
+  /* ── HOW BUILT ── */
+  .how-built { background: var(--green-lt); border: 1px solid #C6E8D3; border-radius: 8px; padding: 0.9rem 1.1rem; margin-bottom: 1.5rem; display: flex; align-items: flex-start; gap: 0.75rem; font-size: 0.84rem; }
+  .hb-icon { font-family: var(--mono); font-size: 0.75rem; color: var(--green); font-weight: 700; flex-shrink: 0; padding-top: 0.1rem; }
+  .hb-text { color: var(--ink-2); line-height: 1.6; }
+  .hb-text b { color: var(--green); }
+
+  /* ── FOOTER ── */
+  .cs-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+  .author-info { font-size: 0.8rem; color: var(--ink-3); }
+  .author-info b { color: var(--ink); }
+  .prd-link { font-size: 0.82rem; font-weight: 600; color: var(--green); text-decoration: none; padding: 0.35rem 0.9rem; border: 1.5px solid var(--green); border-radius: 5px; transition: background 0.15s; }
+  .prd-link:hover { background: var(--green-lt); }
+  .prd-link:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+  @media (max-width: 560px) {
+    .page { padding: 1.5rem 1.1rem 2.5rem; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .cols { grid-template-columns: 1fr; }
+    .stat-n { font-size: 1.2rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="page">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="client-badge">
+      <div class="idh-dot"></div>
+      <span class="client-name">IDH · ICCRL Programme · Dhwani RIS</span>
+    </div>
+    <span class="status-pill">Live — dashboard.idh.mform.in</span>
+  </div>
+
+  <!-- TITLE -->
+  <div class="title-block">
+    <h1 class="cs-title">ICCRL Monitoring Dashboard</h1>
+    <p class="cs-sub">Real-time M&amp;E platform tracking regenerative agriculture adoption among coffee farmers in Karnataka &amp; Kerala · Shipped March 2026</p>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat"><div class="stat-n">39,321</div><div class="stat-l">Farmers tracked</div></div>
+    <div class="stat"><div class="stat-n">69</div><div class="stat-l">Indicators</div></div>
+    <div class="stat"><div class="stat-n">9</div><div class="stat-l">Dashboards</div></div>
+    <div class="stat"><div class="stat-n">2</div><div class="stat-l">States · 2 Partners</div></div>
+  </div>
+
+  <!-- PROBLEM + BUILT -->
+  <div class="cols">
+    <div class="col-card">
+      <div class="col-label">Problem</div>
+      <p class="prob-text">IDH had no real-time visibility into adoption across 39K+ farmers. Programme reports were compiled manually from mForm exports — taking 2–5 days, missing geographic breakdowns, and always weeks behind field activity.</p>
+    </div>
+    <div class="col-card">
+      <div class="col-label">What I built</div>
+      <div class="built-list">
+        <div class="bi"><div class="bi-dot"></div><div class="bi-text"><b>Full-stack M&amp;E platform</b> — React + TypeScript + Node.js + MySQL, live at mform.in</div></div>
+        <div class="bi"><div class="bi-dot"></div><div class="bi-text"><b>9 thematic dashboards</b> — 69 indicators across Farmer Mobilisation, Soil Health, Water, Biodiversity, GHG, Livelihoods</div></div>
+        <div class="bi"><div class="bi-dot"></div><div class="bi-text"><b>Geographic drill-down</b> — State → District → Block → Village with partner-level filtering</div></div>
+        <div class="bi"><div class="bi-dot"></div><div class="bi-text"><b>Donor export suite</b> — CSV, Snapshot, iFrame embed replacing hours of manual report compilation</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCT DECISION -->
+  <div class="decision-block">
+    <div class="dec-label">Key product decision</div>
+    <p class="dec-text">The dashboard surfaced something the manual process had hidden: <b>only 1.2% of enrolled farmers (475 of 39,321) had been trained.</b> This wasn't a dashboard bug — it was the most important signal in the programme. I built the adoption funnel visualization specifically to make this gap visible to programme managers in real time. The next version adds an automatic alert on the Overview page so the team doesn't have to notice it — it gets flagged.</p>
+  </div>
+
+  <!-- HOW BUILT -->
+  <div class="how-built">
+    <span class="hb-icon">⚡</span>
+    <p class="hb-text">Built <b>independently using Lovable AI + Claude Code</b> — no dedicated engineering team. Owned the full product lifecycle: requirements gathering from IDH, data model design, 7 mForm source forms mapped to 69 indicators, frontend build, backend API, security hardening, and deployment. Requirements to live in <b>3–4 weeks.</b></p>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="cs-footer">
+    <div class="author-info"><b>Samarth Rana</b> · Project Analyst, Dhwani RIS · Jan 2026–Present</div>
+    <a class="prd-link" href="https://claude.ai/code/artifact/702b9b4f-f9d0-4732-9790-9c51bf13486f" target="_blank" rel="noopener">Read full PRD →</a>
+  </div>
+
+</div>
