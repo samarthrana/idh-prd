@@ -1,0 +1,304 @@
+<title>PRD — ICCRL Monitoring Dashboard</title>
+<style>
+  :root {
+    --ink:       #1C1C1E;
+    --ink-2:     #3A3A3C;
+    --ink-3:     #6B7280;
+    --rule:      #E5E7EB;
+    --ground:    #FAFAF9;
+    --surface:   #FFFFFF;
+    --green:     #1E6E42;
+    --green-bg:  #EDF7F1;
+    --amber:     #B45309;
+    --amber-bg:  #FEF3C7;
+    --blue:      #1D4ED8;
+    --blue-bg:   #EFF6FF;
+    --tag-bg:    #F3F4F6;
+    --font:      'Segoe UI', system-ui, -apple-system, sans-serif;
+    --mono:      'Courier New', Courier, monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--ground); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 3rem 2rem 5rem; }
+  .doc-header { margin-bottom: 2.5rem; padding-bottom: 2rem; border-bottom: 2px solid var(--ink); }
+  .doc-eyebrow { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--ink-3); margin-bottom: 0.6rem; }
+  .doc-title { font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 800; line-height: 1.2; margin-bottom: 0.5rem; color: var(--ink); }
+  .doc-title span { color: var(--green); }
+  .doc-subtitle { font-size: 1rem; color: var(--ink-2); margin-bottom: 1.4rem; }
+  .meta-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .meta-item { font-size: 0.78rem; padding: 0.25rem 0.65rem; background: var(--tag-bg); border-radius: 4px; color: var(--ink-2); }
+  .meta-item b { color: var(--ink); }
+  .section { margin-bottom: 2.5rem; }
+  .section-num { font-family: var(--mono); font-size: 0.68rem; color: var(--green); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 0.35rem; }
+  .section h2 { font-size: 1.15rem; font-weight: 700; color: var(--ink); margin-bottom: 1rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--rule); }
+  p { color: var(--ink-2); margin-bottom: 0.85rem; }
+  p:last-child { margin-bottom: 0; }
+  .callout { border-radius: 6px; padding: 1rem 1.1rem; margin-bottom: 1rem; font-size: 0.88rem; line-height: 1.65; }
+  .callout-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; font-weight: 700; margin-bottom: 0.3rem; }
+  .callout.green  { background: var(--green-bg); }
+  .callout.green .callout-label { color: var(--green); }
+  .callout.amber  { background: var(--amber-bg); }
+  .callout.amber .callout-label { color: var(--amber); }
+  .callout.blue   { background: var(--blue-bg); }
+  .callout.blue .callout-label { color: var(--blue); }
+  .callout p { color: var(--ink-2); margin-bottom: 0; }
+  .tbl-wrap { overflow-x: auto; margin-bottom: 1rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+  th { background: var(--tag-bg); color: var(--ink); font-weight: 600; text-align: left; padding: 0.6rem 0.85rem; border-bottom: 2px solid var(--rule); white-space: nowrap; }
+  td { padding: 0.55rem 0.85rem; border-bottom: 1px solid var(--rule); color: var(--ink-2); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  td b { color: var(--ink); }
+  .items { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1rem; }
+  .item { display: flex; align-items: flex-start; gap: 0.65rem; font-size: 0.88rem; }
+  .item-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); flex-shrink: 0; margin-top: 0.55em; }
+  .item-text { color: var(--ink-2); line-height: 1.6; }
+  .item-text strong { color: var(--ink); }
+  .user-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.75rem; margin-bottom: 1rem; }
+  .user-card { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 1rem; }
+  .user-title { font-weight: 700; font-size: 0.88rem; color: var(--ink); margin-bottom: 0.2rem; }
+  .user-org { font-size: 0.75rem; color: var(--green); margin-bottom: 0.5rem; font-weight: 600; }
+  .user-need { font-size: 0.82rem; color: var(--ink-2); line-height: 1.55; }
+  .decisions { display: flex; flex-direction: column; gap: 0.7rem; }
+  .decision { background: var(--surface); border: 1px solid var(--rule); border-left: 3px solid var(--green); border-radius: 0 6px 6px 0; padding: 0.9rem 1.1rem; }
+  .dec-title { font-weight: 700; font-size: 0.88rem; color: var(--ink); margin-bottom: 0.2rem; }
+  .dec-body { font-size: 0.84rem; color: var(--ink-2); line-height: 1.6; }
+  .dec-body b { color: var(--ink); }
+  .funnel { display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 1rem; }
+  .funnel-row { display: flex; align-items: center; gap: 0.75rem; font-size: 0.84rem; }
+  .funnel-bar-wrap { flex: 1; background: var(--tag-bg); border-radius: 3px; height: 26px; overflow: hidden; }
+  .funnel-bar { height: 100%; background: var(--green); border-radius: 3px; display: flex; align-items: center; padding-left: 0.6rem; }
+  .funnel-bar span { font-size: 0.75rem; color: white; font-weight: 600; white-space: nowrap; }
+  .funnel-label { min-width: 130px; color: var(--ink-2); flex-shrink: 0; }
+  .funnel-num { min-width: 55px; text-align: right; font-weight: 600; color: var(--ink); font-family: var(--mono); font-size: 0.82rem; flex-shrink: 0; }
+  .improve { display: flex; flex-direction: column; gap: 0.6rem; }
+  .improve-item { display: flex; gap: 0.75rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 0.85rem 1rem; font-size: 0.85rem; }
+  .imp-num { font-family: var(--mono); font-size: 0.72rem; color: var(--amber); font-weight: 700; min-width: 1.5rem; padding-top: 0.15rem; flex-shrink: 0; }
+  .imp-body { color: var(--ink-2); line-height: 1.6; }
+  .imp-body strong { color: var(--ink); }
+  .doc-footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); font-size: 0.78rem; color: var(--ink-3); }
+  @media (max-width: 600px) {
+    .wrap { padding: 2rem 1.25rem 3rem; }
+    .user-grid { grid-template-columns: 1fr; }
+    .funnel-label { min-width: 100px; font-size: 0.77rem; }
+  }
+</style>
+
+<div class="wrap">
+  <header class="doc-header">
+    <p class="doc-eyebrow">Product Requirements Document &nbsp;·&nbsp; Retrospective</p>
+    <h1 class="doc-title">ICCRL Monitoring<br><span>Dashboard</span></h1>
+    <p class="doc-subtitle">A real-time M&amp;E platform for IDH's India Coffee Collaborative for Resilient Landscapes programme — tracking regenerative agriculture adoption across 39,321 farmers in Karnataka and Kerala.</p>
+    <div class="meta-grid">
+      <span class="meta-item"><b>Author</b> Samarth Rana</span>
+      <span class="meta-item"><b>Org</b> Dhwani RIS / mForm</span>
+      <span class="meta-item"><b>Client</b> IDH (ICCRL Programme)</span>
+      <span class="meta-item"><b>Status</b> Live — dashboard.idh.mform.in</span>
+      <span class="meta-item"><b>Shipped</b> March 2026</span>
+      <span class="meta-item"><b>Built with</b> Lovable AI + Claude Code</span>
+    </div>
+  </header>
+
+  <div class="section">
+    <p class="section-num">01 &nbsp;/&nbsp; Problem</p>
+    <h2>What we were trying to solve</h2>
+    <p>IDH's ICCRL programme was tracking regenerative agriculture adoption across 39,000+ coffee farmers in Karnataka and Kerala through 2 implementing partners — SM Sehgal Foundation and Hand in Hand Foundation. The programme had a strong data collection process in place: field workers were submitting data through mForm's mobile app from farms across Kodagu, Chikmagalur, Hassan, Wayanad, and Idukki.</p>
+    <p>The problem was what happened to that data afterwards.</p>
+    <div class="callout amber">
+      <p class="callout-label">The core problem</p>
+      <p>Programme managers had no real-time visibility into programme progress. Monitoring reports were compiled manually — aggregating data from mForm exports into Excel — a process that took days after each field cycle, was error-prone, and couldn't show geographic or partner-level breakdowns without additional manual work. Donor reporting, which required evidence of adoption across all 9 thematic areas, was being done from static snapshots that were often weeks out of date.</p>
+    </div>
+    <p>The result: slow feedback loops, delayed identification of adoption gaps (like the significant drop from farmers enrolled to farmers trained), and a reporting process that consumed programme staff time that should have been spent on field work.</p>
+  </div>
+
+  <div class="section">
+    <p class="section-num">02 &nbsp;/&nbsp; Users</p>
+    <h2>Who uses this and why</h2>
+    <div class="user-grid">
+      <div class="user-card">
+        <div class="user-title">IDH Programme Manager</div>
+        <div class="user-org">IDH HQ / National Level</div>
+        <div class="user-need">Needs high-level programme overview and donor reporting. Wants to see adoption trends across all 9 thematic areas without filtering by location. Primary user of the Overview dashboard and Export All function.</div>
+      </div>
+      <div class="user-card">
+        <div class="user-title">Field Coordinator</div>
+        <div class="user-org">SM Sehgal Foundation / Hand in Hand</div>
+        <div class="user-need">Needs operational data filtered to their geography and farmers. Uses Partner + Block filters to monitor their team's specific activities. Needs the drill-down to understand which blocks are underperforming.</div>
+      </div>
+      <div class="user-card">
+        <div class="user-title">Dhwani RIS / mForm Team</div>
+        <div class="user-org">Internal — Dhwani RIS</div>
+        <div class="user-need">Monitors data quality, form submission rates, and validates that indicators are computing correctly. Also responsible for handoff to DevOps for backend wiring and future indicator additions.</div>
+      </div>
+    </div>
+    <div class="callout green">
+      <p class="callout-label">Key insight</p>
+      <p>These three users have fundamentally different needs from the same data. The IDH programme manager wants aggregated trends. The field coordinator wants filtered operational views. The Dhwani RIS team wants data integrity signals. The dashboard needed to serve all three without requiring separate tools — which is why the geographic filter hierarchy and the Embed/Export features were non-negotiable from the start.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <p class="section-num">03 &nbsp;/&nbsp; Scope</p>
+    <h2>Goals and non-goals</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>In scope</th><th>Out of scope</th></tr></thead>
+        <tbody>
+          <tr><td>Real-time visibility into 69 indicators across 9 thematic areas</td><td>Individual farmer profiles or CRM functionality</td></tr>
+          <tr><td>Geographic drill-down: National → State → District → Block → Village</td><td>Predictive analytics or AI-driven recommendations</td></tr>
+          <tr><td>Partner-level filtered views</td><td>Data entry (handled separately by mForm field forms)</td></tr>
+          <tr><td>Donor reporting via Export CSV and Snapshot</td><td>User authentication / role-based access control (v1)</td></tr>
+          <tr><td>Embeddable iFrame for external platforms</td><td>Historical trend comparison beyond current vs last period</td></tr>
+          <tr><td>Bar chart drill-down to block-level breakdown</td><td>SMS/email alerts when adoption drops below threshold</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section">
+    <p class="section-num">04 &nbsp;/&nbsp; What Was Built</p>
+    <h2>Product overview</h2>
+    <p>A full-stack monitoring dashboard connecting mForm's field data collection pipeline to a React frontend via a Node.js/Express API backed by MySQL. The system covers the complete data flow:</p>
+    <div class="callout blue">
+      <p class="callout-label">Data flow</p>
+      <p>mForm field forms (7 source forms) → MySQL database (idh_prod) → Express API with parameterised SQL queries → React dashboard rendering 69 indicators across 9 thematic dashboards</p>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Dimension</th><th>Detail</th></tr></thead>
+        <tbody>
+          <tr><td><b>Dashboards</b></td><td>9 thematic sections · 18 sub-dashboards · 69 indicators</td></tr>
+          <tr><td><b>Indicator types</b></td><td>33 KPI cards · 27 bar charts · 5 donut charts · 4 pie charts</td></tr>
+          <tr><td><b>Data sources</b></td><td>Farmer Master · Field Facilitator Registration · FIG Registration · Farmer FIG Enrollment · Daily Activity FFS · Individual Farmer Visit · Demo Activity</td></tr>
+          <tr><td><b>Geographic coverage</b></td><td>Karnataka (33,786 farmers) · Kerala (5,535 farmers) · 2 states · 2 partners</td></tr>
+          <tr><td><b>Filters</b></td><td>State → District → Block → Village → Partner → Date Range (cascading)</td></tr>
+          <tr><td><b>Interactivity</b></td><td>Bar chart drill-down to block level · hover tooltips · cascading filters · India map with heatmap + partner layer</td></tr>
+          <tr><td><b>Export</b></td><td>CSV per chart · Export All · Snapshot (image) · iFrame embed code generator</td></tr>
+          <tr><td><b>Tech stack</b></td><td>React 18 + TypeScript + Vite · Tailwind CSS · Recharts · Node.js + Express · MySQL · react-simple-maps</td></tr>
+          <tr><td><b>Security</b></td><td>Parameterised queries · query whitelist validation · Helmet headers · rate limiting (100 req/15min per IP) · CORS configured</td></tr>
+          <tr><td><b>Build method</b></td><td>Built independently using Lovable AI + Claude Code, without a dedicated engineering team</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section">
+    <p class="section-num">05 &nbsp;/&nbsp; Key Data Signal</p>
+    <h2>What the dashboard surfaced</h2>
+    <p>The most important thing the dashboard revealed wasn't a feature — it was a data pattern. The farmer engagement funnel shows a steep drop at each stage of adoption. This was invisible in the manual reporting process because the stages were tracked in separate Excel sheets.</p>
+    <div class="funnel">
+      <div class="funnel-row">
+        <span class="funnel-label">Enrolled</span>
+        <div class="funnel-bar-wrap"><div class="funnel-bar" style="width:100%"><span>39,321</span></div></div>
+        <span class="funnel-num">39,321</span>
+      </div>
+      <div class="funnel-row">
+        <span class="funnel-label">Trained</span>
+        <div class="funnel-bar-wrap"><div class="funnel-bar" style="width:1.2%;background:#2E8B57"><span></span></div></div>
+        <span class="funnel-num">475</span>
+      </div>
+      <div class="funnel-row">
+        <span class="funnel-label">Adopting 1+ Practice</span>
+        <div class="funnel-bar-wrap"><div class="funnel-bar" style="width:0.013%;background:#52A878"><span></span></div></div>
+        <span class="funnel-num">5</span>
+      </div>
+      <div class="funnel-row">
+        <span class="funnel-label">Access to Inputs</span>
+        <div class="funnel-bar-wrap"><div class="funnel-bar" style="width:0.01%;background:#7BC29A"><span></span></div></div>
+        <span class="funnel-num">4</span>
+      </div>
+    </div>
+    <div class="callout amber">
+      <p class="callout-label">Programme signal — not a dashboard bug</p>
+      <p>Only 1.2% of enrolled farmers have been trained, and only 5 are recorded as adopting a practice. This is early-stage programme data — the ICCRL programme is in its initial mobilisation phase. But surfacing this funnel clearly in one view gives the programme team a real-time diagnostic they didn't have before. It also sets up the question a PM should ask: <b>what product change would help close this funnel gap faster?</b></p>
+    </div>
+  </div>
+
+  <div class="section">
+    <p class="section-num">06 &nbsp;/&nbsp; Product Decisions</p>
+    <h2>Key decisions made and why</h2>
+    <div class="decisions">
+      <div class="decision">
+        <div class="dec-title">9-section information architecture mirrors programme theory of change</div>
+        <div class="dec-body">The sidebar navigation was designed to match IDH's programme structure — not a technical taxonomy. Each section corresponds directly to the thematic areas IDH reports to donors, so a programme manager could navigate to exactly the section relevant to their donor conversation without translation.</div>
+      </div>
+      <div class="decision">
+        <div class="dec-title">Hierarchical geographic filter: State → District → Block → Village → Partner</div>
+        <div class="dec-body">This cascade was a deliberate product decision, not a default. The cascade was chosen because <b>partner and geography are the two primary lenses</b> through which field coordinators review data — they always start at their state, then narrow. Flat multi-select would have required more clicks for the most common workflow.</div>
+      </div>
+      <div class="decision">
+        <div class="dec-title">Mock/live data abstraction layer built from day one</div>
+        <div class="dec-body">A single environment flag (<code>VITE_APP_MODE</code>) switches the entire data layer between mock data and live MySQL. This allowed the dashboard to be fully demonstrated to IDH in a staging environment before the backend connector was finalised, which meant client sign-off happened faster.</div>
+      </div>
+      <div class="decision">
+        <div class="dec-title">Bar chart drill-down to block level (click any bar → modal)</div>
+        <div class="dec-body">Field coordinators needed to understand not just the aggregate number but <b>which block was driving it</b>. A click-through modal keeps the overview visible while surfacing the detail, without requiring the user to navigate away and lose context.</div>
+      </div>
+      <div class="decision">
+        <div class="dec-title">Embed + Export All designed for donor reporting workflow</div>
+        <div class="dec-body">Rather than asking programme managers to screenshot each chart manually, we built Snapshot (one-click full-dashboard image), Export All (all 69 indicators to CSV), and an iFrame embed code generator — targeting the donor reporting workflow specifically.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <p class="section-num">07 &nbsp;/&nbsp; Success Metrics</p>
+    <h2>How we measure if this worked</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Metric</th><th>Baseline (before)</th><th>Target</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td><b>Report compilation time</b></td><td>2–5 days after field cycle</td><td>Real-time / same day</td><td>Achieved — live data connection in progress</td></tr>
+          <tr><td><b>Indicators tracked</b></td><td>~10–15 in Excel manually</td><td>69 across 9 thematic areas</td><td>Achieved</td></tr>
+          <tr><td><b>Geographic drill-down</b></td><td>State level only</td><td>Block level with partner overlay</td><td>Achieved</td></tr>
+          <tr><td><b>Donor report generation</b></td><td>Manual — hours per report</td><td>Snapshot + CSV in under 2 minutes</td><td>Achieved</td></tr>
+          <tr><td><b>Adoption funnel visibility</b></td><td>Not tracked end-to-end</td><td>Full enrolled → adoption funnel visible</td><td>Achieved — surfaced the 1.2% training gap</td></tr>
+          <tr><td><b>Live DB connection</b></td><td>N/A (new system)</td><td>All 69 indicators pulling from live MySQL</td><td>In progress (PR: fix/live-db-wiring-and-map)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section">
+    <p class="section-num">08 &nbsp;/&nbsp; What I'd Do Differently</p>
+    <h2>Honest retrospective</h2>
+    <div class="improve">
+      <div class="improve-item">
+        <span class="imp-num">01</span>
+        <div class="imp-body"><strong>Default period comparison should be automatic, not manual.</strong> Every KPI card shows "+0% vs last period" because the date range filter defaults to all time. I'd change the default to "last 30 days vs previous 30 days" — auto-computed on load.</div>
+      </div>
+      <div class="improve-item">
+        <span class="imp-num">02</span>
+        <div class="imp-body"><strong>Filter dropdowns are hardcoded, not DB-populated.</strong> As the programme expands to new geographies, someone has to update the code. In v2, these should be fetched from <code>/api/filters/*</code> endpoints so the dashboard self-updates.</div>
+      </div>
+      <div class="improve-item">
+        <span class="imp-num">03</span>
+        <div class="imp-body"><strong>Pie/donut chart live data is still mock.</strong> The SQL queries are written, but the frontend data hook doesn't call them. The next sprint should wire these up before any new feature work begins.</div>
+      </div>
+      <div class="improve-item">
+        <span class="imp-num">04</span>
+        <div class="imp-body"><strong>The adoption funnel gap needs an alert, not just a chart.</strong> I'd add a programme health indicator on the Overview page that surfaces this gap automatically and contextualises it.</div>
+      </div>
+      <div class="improve-item">
+        <span class="imp-num">05</span>
+        <div class="imp-body"><strong>No role-based access control in v1.</strong> Field coordinators should default to their partner and geography on login. Deliberately cut to ship faster — the highest-value feature for v2.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <p class="section-num">09 &nbsp;/&nbsp; Next Steps</p>
+    <h2>Immediate backlog</h2>
+    <div class="items">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><strong>Live DB wiring:</strong> Complete the PR (fix/live-db-wiring-and-map) — wire pie/donut charts and populate filter dropdowns from DB endpoints.</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><strong>Auto period comparison:</strong> Default KPI trend logic to last 30 days vs previous 30 days, computed server-side on load.</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><strong>Adoption funnel alert:</strong> Add programme health signal to Overview page flagging the enrolled-to-trained gap with context.</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><strong>Role-based access (v2):</strong> Partner-specific default views on login so field coordinators see their geography without manual filtering.</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><strong>District-level geo drill-down:</strong> Extend map from state level to district level using live DB geo summary data.</div></div>
+    </div>
+  </div>
+
+  <footer class="doc-footer">
+    <p>Built independently by Samarth Rana at Dhwani RIS using Lovable AI and Claude Code — without a dedicated engineering team. All product decisions, data architecture, indicator definitions, and deployment owned end-to-end. &nbsp;·&nbsp; Live: dashboard.idh.mform.in</p>
+  </footer>
+</div>
