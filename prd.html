@@ -88,7 +88,7 @@
   <header class="doc-header">
     <p class="doc-eyebrow">Product Requirements Document &nbsp;·&nbsp; Retrospective</p>
     <h1 class="doc-title">ICCRL Monitoring<br><span>Dashboard</span></h1>
-    <p class="doc-subtitle">A real-time M&amp;E platform for IDH's India Coffee Collaborative for Resilient Landscapes programme — tracking regenerative agriculture adoption across 39,321 farmers in Karnataka and Kerala.</p>
+    <p class="doc-subtitle">A real-time M&amp;E platform for IDH's India Coffee Collaborative for Resilient Landscapes programme — tracking regenerative agriculture adoption across 40,000+ farmers in Karnataka and Kerala.</p>
     <div class="meta-grid">
       <span class="meta-item"><b>Author</b> Samarth Rana</span>
       <span class="meta-item"><b>Org</b> Dhwani RIS / mForm</span>
@@ -108,7 +108,7 @@
       <p class="callout-label">The core problem</p>
       <p>Programme managers had no real-time visibility into programme progress. Monitoring reports were compiled manually — aggregating data from mForm exports into Excel — a process that took days after each field cycle, was error-prone, and couldn't show geographic or partner-level breakdowns without additional manual work. Donor reporting, which required evidence of adoption across all 9 thematic areas, was being done from static snapshots that were often weeks out of date.</p>
     </div>
-    <p>The result: slow feedback loops, delayed identification of adoption gaps (like the significant drop from farmers enrolled to farmers trained), and a reporting process that consumed programme staff time that should have been spent on field work.</p>
+    <p>The result: slow feedback loops, delayed identification of adoption gaps, and a reporting process that consumed programme staff time that should have been spent on field work.</p>
   </div>
 
   <div class="section">
@@ -183,34 +183,25 @@
   </div>
 
   <div class="section">
-    <p class="section-num">05 &nbsp;/&nbsp; Key Data Signal</p>
-    <h2>What the dashboard surfaced</h2>
-    <p>The most important thing the dashboard revealed wasn't a feature — it was a data pattern. The farmer engagement funnel shows a steep drop at each stage of adoption. This was invisible in the manual reporting process because the stages were tracked in separate Excel sheets.</p>
-    <div class="funnel">
-      <div class="funnel-row">
-        <span class="funnel-label">Enrolled</span>
-        <div class="funnel-bar-wrap"><div class="funnel-bar" style="width:100%"><span>39,321</span></div></div>
-        <span class="funnel-num">39,321</span>
-      </div>
-      <div class="funnel-row">
-        <span class="funnel-label">Trained</span>
-        <div class="funnel-bar-wrap"><div class="funnel-bar" style="width:1.2%;background:#2E8B57"><span></span></div></div>
-        <span class="funnel-num">475</span>
-      </div>
-      <div class="funnel-row">
-        <span class="funnel-label">Adopting 1+ Practice</span>
-        <div class="funnel-bar-wrap"><div class="funnel-bar" style="width:0.013%;background:#52A878"><span></span></div></div>
-        <span class="funnel-num">5</span>
-      </div>
-      <div class="funnel-row">
-        <span class="funnel-label">Access to Inputs</span>
-        <div class="funnel-bar-wrap"><div class="funnel-bar" style="width:0.01%;background:#7BC29A"><span></span></div></div>
-        <span class="funnel-num">4</span>
-      </div>
+    <p class="section-num">05 &nbsp;/&nbsp; Data Quality</p>
+    <h2>What the post-launch audit found</h2>
+    <p>In November 2026 the client doubted one number. Rather than patch that indicator, I re-ran all 63 on-screen indicators on production using the dashboard's own query code, twice: exactly as shown, and with the March test account excluded. Read-only; nothing was changed during the audit.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Finding</th><th>Shown on dashboard</th><th>Real value</th></tr></thead>
+        <tbody>
+          <tr><td><b>Indicators that were 100% test data</b></td><td colspan="2">32 of 63</td></tr>
+          <tr><td>Farmers Trained</td><td>475</td><td>0</td></tr>
+          <tr><td>Farmers Attended Demos</td><td>474</td><td>0</td></tr>
+          <tr><td>Total Area Adopted</td><td>78,892 ha</td><td>0</td></tr>
+          <tr><td>FIGs Registered</td><td>26</td><td>18</td></tr>
+          <tr><td>Farmers Enrolled</td><td colspan="2">41,815 (real)</td></tr>
+        </tbody>
+      </table>
     </div>
     <div class="callout amber">
-      <p class="callout-label">Programme signal — not a dashboard bug</p>
-      <p>Only 1.2% of enrolled farmers have been trained, and only 5 are recorded as adopting a practice. This is early-stage programme data — the ICCRL programme is in its initial mobilisation phase. But surfacing this funnel clearly in one view gives the programme team a real-time diagnostic they didn't have before. It also sets up the question a PM should ask: <b>what product change would help close this funnel gap faster?</b></p>
+      <p class="callout-label">Correction</p>
+      <p>An earlier version of this PRD showed an enrolled → trained → adopting funnel and called "only 1.2% of farmers trained" a programme signal. The audit proved those 475 records were March test entries. The test data was removed with DevOps, and the lesson is in the retrospective below: <b>test data needs its own account, excluded at query level, and a data check before launch.</b> The same pass also fixed the map: a join that built ~462 million intermediate rows took load time from 30 s (timing out) to 1.1 s.</p>
     </div>
   </div>
 
@@ -252,7 +243,7 @@
           <tr><td><b>Indicators tracked</b></td><td>~10–15 in Excel manually</td><td>69 across 9 thematic areas</td><td>Achieved</td></tr>
           <tr><td><b>Geographic drill-down</b></td><td>State level only</td><td>Block level with partner overlay</td><td>Achieved</td></tr>
           <tr><td><b>Donor report generation</b></td><td>Manual — hours per report</td><td>Snapshot + CSV in under 2 minutes</td><td>Achieved</td></tr>
-          <tr><td><b>Adoption funnel visibility</b></td><td>Not tracked end-to-end</td><td>Full enrolled → adoption funnel visible</td><td>Achieved — surfaced the 1.2% training gap</td></tr>
+          <tr><td><b>Adoption funnel visibility</b></td><td>Not tracked end-to-end</td><td>Full enrolled → adoption funnel visible</td><td>Built, but the first numbers were test data; corrected after the Nov 2026 audit (see 05)</td></tr>
           <tr><td><b>Live DB connection</b></td><td>N/A (new system)</td><td>All 69 indicators pulling from live MySQL</td><td>In progress (PR: fix/live-db-wiring-and-map)</td></tr>
         </tbody>
       </table>
@@ -277,7 +268,7 @@
       </div>
       <div class="improve-item">
         <span class="imp-num">04</span>
-        <div class="imp-body"><strong>The adoption funnel gap needs an alert, not just a chart.</strong> I'd add a programme health indicator on the Overview page that surfaces this gap automatically and contextualises it.</div>
+        <div class="imp-body"><strong>Test data must never reach production numbers.</strong> The dashboard launched with March test entries in 7 forms, and 32 of 63 indicators showed only test data until the November audit. A dedicated test account excluded at query level, plus a pre-launch data check, would have caught it on day one.</div>
       </div>
       <div class="improve-item">
         <span class="imp-num">05</span>
@@ -292,7 +283,7 @@
     <div class="items">
       <div class="item"><div class="item-dot"></div><div class="item-text"><strong>Live DB wiring:</strong> Complete the PR (fix/live-db-wiring-and-map) — wire pie/donut charts and populate filter dropdowns from DB endpoints.</div></div>
       <div class="item"><div class="item-dot"></div><div class="item-text"><strong>Auto period comparison:</strong> Default KPI trend logic to last 30 days vs previous 30 days, computed server-side on load.</div></div>
-      <div class="item"><div class="item-dot"></div><div class="item-text"><strong>Adoption funnel alert:</strong> Add programme health signal to Overview page flagging the enrolled-to-trained gap with context.</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><strong>Test-data guard:</strong> Re-run every indicator with test accounts excluded after each release, and block a release if any indicator differs.</div></div>
       <div class="item"><div class="item-dot"></div><div class="item-text"><strong>Role-based access (v2):</strong> Partner-specific default views on login so field coordinators see their geography without manual filtering.</div></div>
       <div class="item"><div class="item-dot"></div><div class="item-text"><strong>District-level geo drill-down:</strong> Extend map from state level to district level using live DB geo summary data.</div></div>
     </div>

@@ -100,7 +100,7 @@
 
   <!-- STATS -->
   <div class="stats">
-    <div class="stat"><div class="stat-n">39,321</div><div class="stat-l">Farmers tracked</div></div>
+    <div class="stat"><div class="stat-n">41,815</div><div class="stat-l">Farmers enrolled</div></div>
     <div class="stat"><div class="stat-n">69</div><div class="stat-l">Indicators</div></div>
     <div class="stat"><div class="stat-n">9</div><div class="stat-l">Dashboards</div></div>
     <div class="stat"><div class="stat-n">2</div><div class="stat-l">States · 2 Partners</div></div>
@@ -110,7 +110,7 @@
   <div class="cols">
     <div class="col-card">
       <div class="col-label">Problem</div>
-      <p class="prob-text">IDH had no real-time visibility into adoption across 39K+ farmers. Programme reports were compiled manually from mForm exports — taking 2–5 days, missing geographic breakdowns, and always weeks behind field activity.</p>
+      <p class="prob-text">IDH had no real-time visibility into adoption across 40K+ farmers. Programme reports were compiled manually from mForm exports — taking 2–5 days, missing geographic breakdowns, and always weeks behind field activity.</p>
     </div>
     <div class="col-card">
       <div class="col-label">What I built</div>
@@ -126,7 +126,7 @@
   <!-- PRODUCT DECISION -->
   <div class="decision-block">
     <div class="dec-label">Key product decision</div>
-    <p class="dec-text">The dashboard surfaced something the manual process had hidden: <b>only 1.2% of enrolled farmers (475 of 39,321) had been trained.</b> This wasn't a dashboard bug — it was the most important signal in the programme. I built the adoption funnel visualization specifically to make this gap visible to programme managers in real time. The next version adds an automatic alert on the Overview page so the team doesn't have to notice it — it gets flagged.</p>
+    <p class="dec-text">After launch, the client doubted one number. Instead of patching that one indicator, I re-ran <b>all 63 on-screen indicators</b> on production with the dashboard's own queries, twice: as shown, and with the March test account excluded. <b>32 of 63 were 100% test data</b>, including a "farmers trained" figure (475, real value 0) that the launch version of this page had read as a programme signal. The test entries were removed with DevOps. In the same pass I cut the map's load time from <b>30 s (timing out) to 1.1 s</b> by rewriting a join that built ~462 million intermediate rows.</p>
   </div>
 
   <!-- HOW BUILT -->
@@ -137,7 +137,7 @@
 
   <!-- FOOTER -->
   <div class="cs-footer">
-    <div class="author-info"><b>Samarth Rana</b> · Project Analyst, Dhwani RIS · Jan 2026–Present</div>
+    <div class="author-info"><b>Samarth Rana</b> · Associate Project Manager, Dhwani RIS · Project Analyst Jan–Jun 2026</div>
     <a class="prd-link" href="https://samarthrana.github.io/idh-prd/prd.html" target="_blank" rel="noopener">Read full PRD →</a>
   </div>
 
