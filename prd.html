@@ -201,7 +201,7 @@
     </div>
     <div class="callout amber">
       <p class="callout-label">Correction</p>
-      <p>An earlier version of this PRD showed an enrolled → trained → adopting funnel and called "only 1.2% of farmers trained" a programme signal. The audit proved those 475 records were March test entries. The test data was removed with DevOps, and the lesson is in the retrospective below: <b>test data needs its own account, excluded at query level, and a data check before launch.</b> The same pass also fixed the map: a join that built ~462 million intermediate rows took load time from 30 s (timing out) to 1.1 s.</p>
+      <p>An earlier version of this PRD showed an enrolled → trained → adopting funnel and called "only 1.2% of farmers trained" a programme signal. The audit proved those 475 records were March test entries. The test data was removed with DevOps, and the lesson is in the retrospective below: <b>test data needs its own account, excluded at query level, and a data check before launch.</b> Separately, in August 2026, the map was fixed: a join that built ~462 million intermediate rows had pushed load time to 30 s (timing out); the rewrite brought it to 1.1 s.</p>
     </div>
   </div>
 
