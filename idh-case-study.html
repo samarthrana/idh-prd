@@ -3,161 +3,123 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Case Study — ICCRL Monitoring Dashboard · Samarth Rana</title>
-<meta name="description" content="From requirements to production in 3–4 weeks, then an audit that found 32 of 63 indicators showing only test data.">
+<title>Farmer-monitoring platform · Case study</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Case study by Samarth Rana: a farmer-monitoring dashboard built in 3–4 weeks, and the re-run of all 63 indicators that found 32 of 63 showing only test data.">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Farmer-monitoring platform: case study · Samarth Rana">
-<meta property="og:description" content="From requirements to production in 3–4 weeks, then an audit that found 32 of 63 indicators showing only test data.">
+<meta property="og:title" content="Farmer-monitoring platform · Case study">
+<meta property="og:description" content="When the client doubted one number, I re-ran all 63 indicators. 32 of 63 were showing only test data, and the test data was cleaned out.">
 <meta property="og:url" content="https://samarthrana.github.io/idh-prd/idh-case-study.html">
 <meta property="og:image" content="https://samarthrana.github.io/idh-prd/og-case-study.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Farmer-monitoring platform case study: re-ran all 63 indicators when the client doubted one">
 <meta name="twitter:card" content="summary_large_image">
-<style>
-  :root {
-    --green:     #1A6B3C;
-    --green-lt:  #EBF5EE;
-    --green-mid: #2E8B57;
-    --ink:       #111827;
-    --ink-2:     #374151;
-    --ink-3:     #6B7280;
-    --rule:      #E5E7EB;
-    --ground:    #F9FAFB;
-    --white:     #FFFFFF;
-    --amber:     #B45309;
-    --amber-lt:  #FFFBEB;
-    --font:      'Segoe UI', system-ui, -apple-system, sans-serif;
-    --mono:      'Courier New', Courier, monospace;
-  }
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: var(--ground); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
-
-  .page { max-width: 740px; margin: 0 auto; padding: 2.5rem 2rem 3rem; }
-
-  /* ── TOP BAR ── */
-  .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem; flex-wrap: wrap; gap: 0.75rem; }
-  .client-badge { display: flex; align-items: center; gap: 0.6rem; }
-  .idh-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
-  .client-name { font-size: 0.78rem; font-weight: 700; color: var(--green); text-transform: uppercase; letter-spacing: 0.1em; }
-  .status-pill { font-size: 0.72rem; padding: 0.2rem 0.65rem; background: var(--green-lt); color: var(--green); border-radius: 100px; font-weight: 600; display: flex; align-items: center; gap: 0.35rem; }
-  .status-pill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
-
-  /* ── TITLE ── */
-  .title-block { margin-bottom: 1.75rem; }
-  .cs-title { font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 800; color: var(--ink); line-height: 1.2; margin-bottom: 0.4rem; }
-  .cs-sub { font-size: 0.9rem; color: var(--ink-3); }
-
-  /* ── STATS ROW ── */
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; margin-bottom: 1.75rem; }
-  .stat { background: var(--white); border: 1px solid var(--rule); border-radius: 8px; padding: 0.9rem 1rem; text-align: center; }
-  .stat-n { font-size: 1.4rem; font-weight: 800; color: var(--green); line-height: 1; margin-bottom: 0.25rem; }
-  .stat-l { font-size: 0.7rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.08em; }
-
-  /* ── TWO COL ── */
-  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
-  .col-card { background: var(--white); border: 1px solid var(--rule); border-radius: 8px; padding: 1.1rem 1.2rem; }
-  .col-label { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--green); margin-bottom: 0.6rem; }
-  .prob-text { font-size: 0.86rem; color: var(--ink-2); line-height: 1.65; }
-
-  /* ── BUILT LIST ── */
-  .built-list { display: flex; flex-direction: column; gap: 0.45rem; }
-  .bi { display: flex; align-items: flex-start; gap: 0.55rem; font-size: 0.84rem; }
-  .bi-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--green); flex-shrink: 0; margin-top: 0.55em; }
-  .bi-text { color: var(--ink-2); line-height: 1.5; }
-  .bi-text b { color: var(--ink); }
-
-  /* ── DECISION HIGHLIGHT ── */
-  .decision-block { background: var(--amber-lt); border: 1px solid #FDE68A; border-left: 3px solid var(--amber); border-radius: 0 8px 8px 0; padding: 1rem 1.2rem; margin-bottom: 1rem; }
-  .dec-label { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--amber); margin-bottom: 0.45rem; }
-  .dec-text { font-size: 0.86rem; color: var(--ink-2); line-height: 1.7; }
-  .dec-text b { color: var(--ink); }
-
-  /* ── HOW BUILT ── */
-  .how-built { background: var(--green-lt); border: 1px solid #C6E8D3; border-radius: 8px; padding: 0.9rem 1.1rem; margin-bottom: 1.5rem; display: flex; align-items: flex-start; gap: 0.75rem; font-size: 0.84rem; }
-  .hb-icon { font-family: var(--mono); font-size: 0.75rem; color: var(--green); font-weight: 700; flex-shrink: 0; padding-top: 0.1rem; }
-  .hb-text { color: var(--ink-2); line-height: 1.6; }
-  .hb-text b { color: var(--green); }
-
-  /* ── FOOTER ── */
-  .cs-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
-  .author-info { font-size: 0.8rem; color: var(--ink-3); }
-  .author-info b { color: var(--ink); }
-  .prd-link { font-size: 0.82rem; font-weight: 600; color: var(--green); text-decoration: none; padding: 0.35rem 0.9rem; border: 1.5px solid var(--green); border-radius: 5px; transition: background 0.15s; }
-  .prd-link:hover { background: var(--green-lt); }
-  .prd-link:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
-
-  @media (max-width: 560px) {
-    .page { padding: 1.5rem 1.1rem 2.5rem; }
-    .stats { grid-template-columns: repeat(2, 1fr); }
-    .cols { grid-template-columns: 1fr; }
-    .stat-n { font-size: 1.2rem; }
-  }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-</style>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Epilogue:wght@500;600;700&amp;family=Geist:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/reading.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to the article</a>
 
-<div class="page">
-
-  <!-- TOP BAR -->
-  <div class="topbar">
-    <div class="client-badge">
-      <div class="idh-dot"></div>
-      <span class="client-name">IDH · ICCRL Programme · Dhwani RIS</span>
-    </div>
-    <span class="status-pill">Live — dashboard.idh.mform.in</span>
-  </div>
-
-  <!-- TITLE -->
-  <div class="title-block">
-    <h1 class="cs-title">ICCRL Monitoring Dashboard</h1>
-    <p class="cs-sub">Real-time M&amp;E platform tracking regenerative agriculture adoption among coffee farmers in Karnataka &amp; Kerala · Shipped March 2026</p>
-  </div>
-
-  <!-- STATS -->
-  <div class="stats">
-    <div class="stat"><div class="stat-n">41,815</div><div class="stat-l">Farmers enrolled</div></div>
-    <div class="stat"><div class="stat-n">69</div><div class="stat-l">Indicators</div></div>
-    <div class="stat"><div class="stat-n">9</div><div class="stat-l">Dashboards</div></div>
-    <div class="stat"><div class="stat-n">2</div><div class="stat-l">States · 2 Partners</div></div>
-  </div>
-
-  <!-- PROBLEM + BUILT -->
-  <div class="cols">
-    <div class="col-card">
-      <div class="col-label">Problem</div>
-      <p class="prob-text">IDH had no real-time visibility into adoption across 40K+ farmers. Programme reports were compiled manually from mForm exports — taking 2–5 days, missing geographic breakdowns, and always weeks behind field activity.</p>
-    </div>
-    <div class="col-card">
-      <div class="col-label">What I built</div>
-      <div class="built-list">
-        <div class="bi"><div class="bi-dot"></div><div class="bi-text"><b>Full-stack M&amp;E platform</b> — React + TypeScript + Node.js + MySQL, live at mform.in</div></div>
-        <div class="bi"><div class="bi-dot"></div><div class="bi-text"><b>9 thematic dashboards</b> — 69 indicators across Farmer Mobilisation, Soil Health, Water, Biodiversity, GHG, Livelihoods</div></div>
-        <div class="bi"><div class="bi-dot"></div><div class="bi-text"><b>Geographic drill-down</b> — State → District → Block → Village with partner-level filtering</div></div>
-        <div class="bi"><div class="bi-dot"></div><div class="bi-text"><b>Donor export suite</b> — CSV, Snapshot, iFrame embed replacing hours of manual report compilation</div></div>
-      </div>
+<header class="page-head night">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Back"><a href="/">← Samarth Rana</a></nav>
+    <div class="page-head__body">
+      <p class="page-head__kicker">Case study · Farmer-monitoring platform</p>
+      <h1>Re-ran all 63 indicators when the client doubted one</h1>
+      <dl class="glance">
+        <div><dt>3–4 weeks</dt><dd>from requirements to production</dd></div>
+        <div><dt>32 of 63</dt><dd>indicators were showing only test data</dd></div>
+        <div><dt>30 s → 1.1 s</dt><dd>map load time after I rewrote its query</dd></div>
+        <div><dt>Claude Code and Lovable</dt><dd>what I built it with</dd></div>
+      </dl>
     </div>
   </div>
+</header>
 
-  <!-- PRODUCT DECISION -->
-  <div class="decision-block">
-    <div class="dec-label">Key product decision</div>
-    <p class="dec-text">After launch, the client doubted one number. Instead of patching that one indicator, I re-ran <b>all 63 on-screen indicators</b> on production with the dashboard's own queries, twice: as shown, and with the March test account excluded. <b>32 of 63 were 100% test data</b>, including a "farmers trained" figure (475, real value 0) that the launch version of this page had read as a programme signal. The test entries were removed with DevOps. Earlier, in August, I had cut the map's load time from <b>30 s (timing out) to 1.1 s</b> by rewriting a join that built ~462 million intermediate rows.</p>
-  </div>
+<div class="wrap reading">
+  <nav class="toc" aria-labelledby="toc-title">
+    <h2 id="toc-title">On this page</h2>
+    <ol>
+      <li><a href="#trigger">What happened</a></li>
+      <li><a href="#decision">The decision</a></li>
+      <li><a href="#how">How I checked</a></li>
+      <li><a href="#result">What it found</a></li>
+      <li><a href="#map">The map-load fix</a></li>
+      <li><a href="#change">What I'd change</a></li>
+    </ol>
+  </nav>
 
-  <!-- HOW BUILT -->
-  <div class="how-built">
-    <span class="hb-icon">⚡</span>
-    <p class="hb-text">Built <b>independently using Lovable AI + Claude Code</b> — no dedicated engineering team. Owned the full product lifecycle: requirements gathering from IDH, data model design, 7 mForm source forms mapped to 69 indicators, frontend build, backend API, security hardening, and deployment. Requirements to live in <b>3–4 weeks.</b></p>
-  </div>
+  <article id="main">
+    <section id="trigger" aria-labelledby="trigger-h">
+      <h2 id="trigger-h">What happened</h2>
+      <p>A global agricultural sustainability programme works with 40,000+ farmers. Its field teams collect data on forms, and the programme needed one place to see it. I built that place: a monitoring dashboard with 63 indicators, from requirements to production in 3–4 weeks, using Lovable and Claude Code.</p>
+      <figure class="shot">
+        <img src="/assets/products/farmer-overview.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Farmer-monitoring dashboard overview with filters, three headline counts and three charts, shown with mock data">
+        <figcaption>The dashboard's overview page, shown here with mock data.</figcaption>
+      </figure>
+      <p>In November 2026, after launch, the client doubted one number on the dashboard.</p>
+    </section>
 
-  <!-- FOOTER -->
-  <div class="cs-footer">
-    <div class="author-info"><b>Samarth Rana</b> · Associate Project Manager, Dhwani RIS · Project Analyst Jan–Jun 2026</div>
-    <a class="prd-link" href="https://samarthrana.github.io/idh-prd/prd.html" target="_blank" rel="noopener">Read full PRD →</a>
-  </div>
+    <section id="decision" aria-labelledby="decision-h">
+      <h2 id="decision-h">The decision</h2>
+      <section class="table-scroll" tabindex="0" aria-label="Easy path and what I chose">
+        <table class="decisions">
+          <thead><tr><th scope="col">Easy path</th><th scope="col">What I chose</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><s>Patch the one indicator the client questioned and move on.</s></td>
+              <td>Re-run every indicator, with and without the test account.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+      <p>If one number could be wrong for a reason I didn't know, I couldn't vouch for any of the others. Patching the one the client spotted would have left the same cause free to sit in indicators nobody had questioned yet.</p>
+    </section>
 
+    <section id="how" aria-labelledby="how-h">
+      <h2 id="how-h">How I checked</h2>
+      <p>I re-ran all 63 on-screen indicators on production, using the dashboard's own query code, twice:</p>
+      <ul>
+        <li><strong>As shown:</strong> exactly what the dashboard puts on screen.</li>
+        <li><strong>Without the test account:</strong> the same queries, with the account used for test entries in March left out.</li>
+      </ul>
+      <p>Then I compared the two runs indicator by indicator. The audit was read-only: it changed nothing on production.</p>
+      <figure class="shot">
+        <img src="/assets/products/farmer-enrollment.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Farmer mobilisation page of the dashboard: six indicator cards and the start of three charts, shown with mock data">
+        <figcaption>One of the dashboard's indicator pages, shown here with mock data.</figcaption>
+      </figure>
+    </section>
+
+    <section id="result" aria-labelledby="result-h">
+      <h2 id="result-h">What it found</h2>
+      <p><strong>32 of 63 indicators were showing only test data.</strong> Every number in them came from the March test entries; with the test account left out, their real value was zero. I took the list to DevOps, and the test data was cleaned out.</p>
+      <p class="callout">An earlier version of this case study read one of those test-data indicators as a real programme finding. It wasn't, and this page now says so.</p>
+    </section>
+
+    <section id="map" aria-labelledby="map-h">
+      <h2 id="map-h">The map-load fix</h2>
+      <p>This was separate from the audit and came first. In August 2026 the dashboard's map was timing out and showing stale numbers. I traced it to a join that built hundreds of millions of intermediate rows, and rewrote the query behind the map. Load time went from 30 s, timing out, to 1.1 s, and the map matches the headline numbers again. A colleague deployed the fix.</p>
+    </section>
+
+    <section id="change" aria-labelledby="change-h">
+      <h2 id="change-h">What I'd change</h2>
+      <ul>
+        <li><strong>Test data gets its own account from day one,</strong> excluded at query level, so it can never reach a production number.</li>
+        <li><strong>A data check before launch, and after every release:</strong> re-run every indicator with test accounts left out, and hold the release if any number changes. The audit I ran after the client's question should have been a gate before launch.</li>
+      </ul>
+      <p>The full requirements and retrospective are in the <a href="/idh-prd/prd.html">product requirements document</a>.</p>
+    </section>
+  </article>
 </div>
+
+<footer class="wrap site-foot">
+  <p>Built with Claude Code. <a href="https://github.com/samarthrana/idh-prd">View the source</a></p>
+</footer>
 </body>
 </html>
