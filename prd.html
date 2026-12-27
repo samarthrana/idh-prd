@@ -84,7 +84,7 @@
       <ul>
         <li><strong>The programme team</strong> wants the whole programme at once, theme by theme, and numbers they can put in a report.</li>
         <li><strong>Partners' field teams</strong> want their own area and their own farmers, filtered down from the whole programme.</li>
-        <li><strong>Our delivery team</strong> wants to know that every number is computed correctly from the forms.</li>
+        <li><strong>The delivery team</strong> wants to know that every number is computed correctly from the forms.</li>
       </ul>
       <p>Same data, three different questions. That is why the filters and the exports were requirements, not extras, and why checking the numbers turned out to matter as much as showing them.</p>
     </section>
@@ -105,7 +105,7 @@
       </section>
       <p>I re-ran all 63 on-screen indicators on production, using the dashboard's own query code, twice: exactly as shown, and with the account used for test entries in March left out. Then I compared the two runs indicator by indicator. The audit was read-only: it changed nothing on production.</p>
       <p><strong>32 of 63 indicators were showing only test data.</strong> Every number in them came from the March test entries; with the test account left out, their real value was zero. I took the list to DevOps, and the test data was cleaned out.</p>
-      <p class="callout">An earlier version of this document showed an enrolled → trained → adopting funnel and read its trained figure as a programme finding. Those records were March test entries, so the funnel is gone from this page.</p>
+      <p class="callout">An earlier version of this document showed an enrolled → trained → adopting funnel and read its trained figure as a programme finding. The records behind it were March test entries, so the funnel is gone from this page.</p>
       <h3>Earlier, and separate: the map</h3>
       <p>In August 2026 the dashboard's map was timing out and showing stale numbers. I traced it to a join that built hundreds of millions of intermediate rows, and rewrote the query behind the map. Load time went from 30 s, timing out, to 1.1 s, and the map matches the headline numbers again. A colleague deployed the fix.</p>
     </section>
@@ -162,30 +162,13 @@
     <section id="appendix" aria-labelledby="appendix-h">
       <h2 id="appendix-h">Appendix: stack</h2>
       <details class="appendix">
-        <summary>Stack and security</summary>
-        <h3>Stack</h3>
+        <summary>Stack</summary>
         <ul>
           <li><strong>Front end:</strong> React, TypeScript and Vite, with Tailwind CSS, Recharts for the charts and react-simple-maps for the map.</li>
           <li><strong>API:</strong> Node.js and Express, serving read-only queries.</li>
           <li><strong>Database:</strong> MySQL, filled from the field forms.</li>
           <li><strong>Built with:</strong> Lovable and Claude Code.</li>
         </ul>
-        <h3>Security</h3>
-        <section class="table-scroll" tabindex="0" aria-label="Security measures in the API">
-          <table class="decisions">
-            <thead><tr><th scope="col">Measure</th><th scope="col">What it does</th></tr></thead>
-            <tbody>
-              <tr><td>Read-only queries</td><td>The API runs only SELECT queries.</td></tr>
-              <tr><td>Parameterised queries</td><td>Filter values go in as parameters of a prepared statement, never pasted into the SQL.</td></tr>
-              <tr><td>Table allowlist</td><td>Queries may read only the dashboard's own tables; write and admin keywords are rejected.</td></tr>
-              <tr><td>One statement per request</td><td>Requests with more than one statement or with SQL comments are rejected.</td></tr>
-              <tr><td>Security headers</td><td>Helmet sets the HTTP security headers, including a content security policy.</td></tr>
-              <tr><td>Rate limit</td><td>Each IP address can make only a limited number of API requests a minute.</td></tr>
-              <tr><td>Allowed origins</td><td>CORS accepts browser requests only from listed origins.</td></tr>
-              <tr><td>Credentials on the server</td><td>Database credentials load from the server's environment; the browser never sees them.</td></tr>
-            </tbody>
-          </table>
-        </section>
       </details>
     </section>
   </article>
